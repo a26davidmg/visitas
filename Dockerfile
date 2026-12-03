@@ -18,3 +18,7 @@ USER 10001
 # Puerto en el que escucha la aplicación y comando de arranque
 EXPOSE 8000
 CMD ["gunicorn", "--bind", "0.0.0.0:8000", "app:app"]
+
+#Commit del que sale la imagen (se pasa al construir)
+ARG GIT_SHA=desconocido
+LABEL org.opencontainers.image.revision=$GIT_SHA
