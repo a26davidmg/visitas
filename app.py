@@ -12,7 +12,7 @@ visitas = 0
 def inicio():
     global visitas
     visitas += 1
-    return f"Hola desde {socket.gethostname()}. Visitas: {visitas}. Versión: {version}\n"
+    return f"Hola, te atientegit {socket.gethostname()}. Visitas: {visitas}. Versión: {version}\n"
 
 @app.route("/salud")
 def salud():
