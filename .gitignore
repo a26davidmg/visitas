@@ -1,0 +1,4 @@
+deploy/*.env
+!deploy/dev.env
+!deploy/staging.env
+!deploy/prod.env
