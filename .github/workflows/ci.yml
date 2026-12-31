@@ -29,7 +29,7 @@ jobs:
     needs: comprobar
     runs-on: ubuntu-26.04
     env:
-      POSTGRES_PASSWORD: ${{ secrets.CI_DB_PASSWORD }}
+      POSTGRES_PASSWORD: ${{ secrets.CI_DB_PASWORD }}
       IMAGE_TAG: ${{ github.sha }}
       APP_VERSION: ${{ github.sha }}
       GIT_SHA: ${{ github.sha }}
