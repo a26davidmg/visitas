@@ -27,7 +27,7 @@ jobs:
           docker compose -f deploy/compose.yml --env-file deploy/prod.env config -q
   probar-dev:
     needs: comprobar
-    runs-on: ubuntu-26.04
+  runs-on: ubuntu-26.04
     env:
       POSTGRES_PASSWORD: ${{ secrets.CI_DB_PASSWORD }}
       IMAGE_TAG: ${{ github.sha }}
