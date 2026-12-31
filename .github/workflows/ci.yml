@@ -43,6 +43,18 @@ jobs:
         run: |
           curl -fsS http://localhost:8001/salud
           curl -fsS http://localhost:8001/version
+      - name: Comprobar que DEV ejecuta el commit probado
+        run: |
+          # /version tiene que devolver el SHA del commit
+          curl -fsS http://localhost:8001/version | grep -F "$APP_VERSION"
+          # Y la imagen tiene que llevarlo en su etiqueta OCI
+          REVISION=$(docker image inspect "visitas:$IMAGE_TAG" \
+          --format '{{ index .Config.Labels "org.opencontainers.image.revision" }}')
+          echo "Commit en la etiqueta de la imagen: $REVISION"
+          test "$REVISION" = "${{ github.sha }}"
+      - name: Mostrar los registros de DEV si algo falla
+        if: failure()
+        run: docker compose -f deploy/compose.yml --env-file deploy/dev.env logs
       - name: Limpiar contenedores, redes y volúmenes de DEV
         if: always()
         run: docker compose -f deploy/compose.yml --env-file deploy/dev.env down -v
